@@ -1,0 +1,13 @@
+{
+  "valid": {
+    "email": "user@example.com",
+    "password": "Password123"
+  },
+  "non_existent": {
+    "email": "noaccount@example.com"
+  },
+  "wrong_password": {
+    "email": "user@example.com",
+    "password": "badpass"
+  }
+}

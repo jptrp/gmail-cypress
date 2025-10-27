@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mock Gmail Login</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main id="app" class="container">
+    <h1>Sign in</h1>
+
+    <form id="email-form" aria-label="Email form">
+      <label for="email">Email or phone</label>
+      <input id="email" name="email" type="text" autocomplete="email" />
+      <div id="email-error" class="error" role="alert" aria-live="assertive"></div>
+      <button type="button" id="next-btn">Next</button>
+    </form>
+
+    <form id="password-form" aria-label="Password form" hidden>
+      <div id="user-info"></div>
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input id="password" name="password" type="password" autocomplete="current-password" />
+        <button type="button" id="toggle-password" aria-controls="password" aria-pressed="false">Show</button>
+      </div>
+      <div id="password-error" class="error" role="alert" aria-live="assertive"></div>
+      <label><input id="remember" type="checkbox" /> Remember me</label>
+      <button type="button" id="signin-btn">Sign in</button>
+      <button type="button" id="back-btn">Back</button>
+    </form>
+
+    <div id="global-error" class="error" role="alert" aria-live="assertive"></div>
+  </main>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

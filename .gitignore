@@ -1,0 +1,21 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log
+.env
+
+# Cypress outputs
+cypress/videos/
+cypress/screenshots/
+cypress/results/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

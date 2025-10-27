@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mock Inbox</title>
+</head>
+<body>
+  <main>
+    <h1 id="inbox-title">Inbox</h1>
+    <p id="welcome"></p>
+    <a href="/">Sign out</a>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const email = params.get('email') || 'unknown';
+    document.getElementById('welcome').textContent = `Signed in as ${email}`;
+  </script>
+</body>
+</html>
