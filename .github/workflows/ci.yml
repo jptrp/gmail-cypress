@@ -1,0 +1,40 @@
+name: CI - Cypress
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start mock server
+        run: |
+          npm start --silent & 
+          # wait for the server to be ready
+          for i in {1..30}; do
+            if curl -sSf http://localhost:3000 >/dev/null 2>&1; then
+              echo "Server ready"
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Run Cypress tests
+        env:
+          CI: true
+        run: npx cypress run
